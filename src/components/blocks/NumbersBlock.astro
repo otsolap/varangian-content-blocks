@@ -1,0 +1,52 @@
+---
+import type { NumberStat } from '../../lib/blocks';
+
+interface Props {
+	title?: string;
+	items?: readonly NumberStat[];
+}
+
+const { title, items = [] } = Astro.props;
+const stats = items.filter((item) => Number.isFinite(item.value));
+const show = Boolean(title || stats.length);
+const Heading = title ? 'h3' : 'h2';
+---
+
+{show && (
+	<section class="numbers">
+		<div class="numbers__inner">
+			{title && <h2 class="numbers__title">{title}</h2>}
+			{stats.length > 0 && (
+				<ul class="numbers__list" role="list">
+					{stats.map((item) => (
+						<li class="numbers__item">
+							<p class="numbers__figure">
+								<span class="numbers__count">
+									<span class="numbers__count-value">{item.text}</span>
+									<span
+										class="numbers__count-live"
+										data-target={item.value}
+										data-text={item.text}
+										aria-hidden="true"
+									>
+										{item.text}
+									</span>
+								</span>
+							</p>
+							{item.valueType && <p class="numbers__type">{item.valueType}</p>}
+							{item.title && (
+								<Heading class="numbers__label">{item.title}</Heading>
+							)}
+						</li>
+					))}
+				</ul>
+			)}
+		</div>
+	</section>
+)}
+
+<script>
+	import { startNumberCounts } from '../../scripts/number-count';
+
+	startNumberCounts();
+</script>

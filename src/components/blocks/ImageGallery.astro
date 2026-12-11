@@ -1,0 +1,146 @@
+---
+import AstroImage from 'varangian-theme/components/AstroImage.astro';
+import ContentImage from 'varangian-theme/components/ContentImage.astro';
+import { remoteImageSrc, resolveLocalImage } from 'varangian-theme/lib/images';
+
+interface BlockImage {
+	src: string;
+	alt: string;
+	width?: number;
+	height?: number;
+}
+
+interface Props {
+	id?: string;
+	title?: string;
+	images?: BlockImage[];
+}
+
+const { id, title, images = [] } = Astro.props;
+
+const items = images.flatMap((image) => {
+	if (!image.src) return [];
+	const remote = remoteImageSrc(image.src);
+	if (remote) {
+		const sized =
+			image.width && image.height && image.width > 0 && image.height > 0
+				? { width: image.width, height: image.height }
+				: undefined;
+		return [
+			{
+				src: image.src,
+				alt: image.alt ?? '',
+				width: image.width,
+				height: image.height,
+				astro: sized,
+			},
+		];
+	}
+	const localImage = resolveLocalImage(image.src);
+	if (!localImage) return [];
+	return [
+		{
+			src: image.src,
+			alt: image.alt ?? '',
+			width: image.width ?? localImage.width,
+			height: image.height ?? localImage.height,
+			astro: undefined,
+		},
+	];
+});
+
+const show = Boolean(title || items.length);
+const Root = title ? 'section' : 'div';
+---
+
+{show && (
+	<Root class="image-gallery" id={id}>
+		{title && <h2 class="image-gallery__title">{title}</h2>}
+		{items.length > 0 && (
+			<div class="image-gallery__list">
+				{items.map((item) => (
+					<figure class="image-gallery__item">
+						{item.astro ? (
+							<AstroImage
+								class="image-gallery__image"
+								src={item.src}
+								alt={item.alt}
+								width={item.astro.width}
+								height={item.astro.height}
+								frame="gallery"
+							/>
+						) : (
+							<ContentImage
+								class="image-gallery__image"
+								src={item.src}
+								alt={item.alt}
+								width={item.width}
+								height={item.height}
+								fit="contain"
+							/>
+						)}
+					</figure>
+				))}
+			</div>
+		)}
+	</Root>
+)}
+
+<style>
+	@layer varangian {
+		.image-gallery {
+			position: relative;
+		}
+
+		.image-gallery__title {
+			width: 100%;
+			text-align: center;
+			font-size: var(--heading-section-title-large-size);
+			line-height: var(--heading-section-title-large-line-height);
+		}
+
+		.image-gallery__list {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: space-evenly;
+			gap: var(--spacing-single);
+		}
+
+		.image-gallery__item {
+			position: relative;
+			width: 20rem;
+			max-width: 100%;
+			min-width: 0;
+		}
+
+		.image-gallery__item :global(picture) {
+			display: block;
+			width: 100%;
+		}
+
+		.image-gallery__item :global(.image-gallery__image) {
+			display: block;
+			width: 100%;
+			height: auto;
+			object-fit: contain;
+			object-position: center;
+		}
+
+		/* Tablet styles */
+		@media (width >= 768px) {
+			.image-gallery__item {
+				width: auto;
+				max-width: none;
+				flex: 0 0 calc(50% - (var(--spacing-single) / 2));
+			}
+		}
+
+		/* Desktop styles */
+		@media (width >= 1280px) {
+			.image-gallery__item {
+				flex-basis: calc(25% - (var(--spacing-single) * 3 / 4));
+			}
+		}
+	}
+</style>

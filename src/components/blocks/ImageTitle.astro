@@ -1,0 +1,171 @@
+---
+import ContentImage from 'varangian-theme/components/ContentImage.astro';
+import { hasRenderableImage } from 'varangian-theme/lib/images';
+import type { ThemeImage } from '../../lib/blocks';
+
+interface Props {
+	title?: string;
+	image?: ThemeImage;
+}
+
+const { title, image } = Astro.props;
+const showImage = hasRenderableImage(image?.src);
+---
+
+{(title || showImage) && (
+	<div class:list={['image-title', { 'image-title--photo': showImage }]}>
+		{showImage && (
+			<div class="image-title__media">
+				<ContentImage
+					src={image?.src}
+					alt={image?.alt ?? ''}
+					width={image?.width ?? 1600}
+					height={image?.height ?? 700}
+				/>
+			</div>
+		)}
+		{title && (
+			<section class="image-title__content">
+				<svg class="image-title__bar" viewBox="0 0 200 20" aria-hidden="true">
+					<polygon
+						fill="currentColor"
+						points="12.8,0.1 195.9,0.1 187.2,19.9 4.1,19.9"
+					/>
+				</svg>
+				<h2 class="image-title__title">{title}</h2>
+			</section>
+		)}
+		{showImage && (
+			<>
+				<svg
+					class="image-title__corner image-title__corner--start"
+					viewBox="0 0 200 100"
+					aria-hidden="true"
+				>
+					<polygon fill="currentColor" points="0,0 200,0 0,100" />
+				</svg>
+				<svg
+					class="image-title__corner image-title__corner--end"
+					viewBox="0 0 200 100"
+					aria-hidden="true"
+				>
+					<polygon fill="currentColor" points="200,0 200,100 0,100" />
+				</svg>
+			</>
+		)}
+	</div>
+)}
+
+<style>
+	.image-title {
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: 20rem;
+		overflow: hidden;
+		background-color: var(--color-black);
+	}
+
+	.image-title--photo::after {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		background-color: var(--color-overlay);
+	}
+
+	.image-title__media {
+		position: absolute;
+		inset: 0;
+	}
+
+	.image-title__media :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.image-title__content {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--spacing-single);
+		width: 100%;
+	}
+
+	.image-title__bar {
+		display: block;
+		flex: 0 0 auto;
+		width: 6.25rem;
+		height: auto;
+		aspect-ratio: 10;
+		color: var(--color-primary);
+	}
+
+	.image-title__title {
+		flex: 1 1 auto;
+		width: 100%;
+		min-width: 0;
+		max-width: 75rem;
+		margin: 0;
+		color: var(--color-white);
+		font-size: var(--heading-section-title-large-size);
+		line-height: var(--heading-section-title-large-line-height);
+	}
+
+	.image-title__corner {
+		position: absolute;
+		z-index: 3;
+		display: block;
+		width: 10rem;
+		height: auto;
+		aspect-ratio: 2;
+		color: var(--color-white);
+	}
+
+	.image-title__corner--start {
+		top: 0;
+		left: 0;
+	}
+
+	.image-title__corner--end {
+		right: 0;
+		bottom: 0;
+	}
+
+	/* Tablet styles */
+	@media (width >= 768px) {
+		.image-title__content {
+			flex-direction: row;
+			align-items: center;
+			align-items: safe center;
+			gap: var(--spacing-single-quarter);
+		}
+
+		.image-title__bar {
+			width: 12.5rem;
+		}
+
+		.image-title__title {
+			width: auto;
+		}
+	}
+
+	/* Laptop styles */
+	@media (width >= 1024px) {
+		.image-title__content {
+			gap: var(--spacing-double-half);
+		}
+
+		.image-title__bar {
+			width: 15.625rem;
+		}
+
+		.image-title__corner {
+			width: 12.5rem;
+		}
+	}
+</style>

@@ -1,0 +1,40 @@
+.banner__content {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: safe center;
+	justify-content: space-between;
+	gap: var(--spacing-single) var(--spacing-double);
+	padding-top: 0;
+	text-align: start;
+}
+
+.banner__title {
+	flex: 1 1 16rem;
+	min-inline-size: 0;
+	margin-bottom: 0;
+}
+
+.banner__subtitle {
+	flex: 1 1 100%;
+	margin-bottom: 0;
+}
+
+.banner__actions {
+	flex: 0 0 auto;
+	justify-content: flex-end;
+	margin: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.banner__inner {
+	border-radius: 0;
+}
+
+/* Tablet styles */
+@media (width >= 768px) {
+	.banner__inner {
+		padding-block: var(--spacing-triple);
+		padding-inline: var(--spacing-double);
+	}
+}

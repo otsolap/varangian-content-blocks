@@ -2,7 +2,7 @@
 
 EmDash page blocks for Varangian sites. A site keeps its own pages, posts, and media.
 
-Version 0.1.0 ships the block type schema and the native plugin entry. It does not ship Astro components yet. A site still draws each block with its own components.
+Version 0.1.0 ships the block type schema, the native plugin entry, and Astro components for the shared blocks.
 
 A site without EmDash does not install this package. Those sites use the blocks in `varangian-theme`.
 
@@ -63,7 +63,7 @@ Editor labels are in Finnish. The slugs stay in English. Those slugs are the sto
 
 ## Block types
 
-Pages on allow these types:
+The page list allows these types:
 
 | Slug | Role |
 | --- | --- |
@@ -82,7 +82,7 @@ Pages on allow these types:
 | `content_type` | A titled list of pages or posts |
 | `numbers` | A title and a row of figures |
 
-Posts on allow these types:
+The post list allows these types:
 
 | Slug | Role |
 | --- | --- |
@@ -94,13 +94,14 @@ Posts on allow these types:
 | `quote` | A quotation |
 | `sidestory` | A short rich-text aside |
 
-The schema also defines `buttons`, `contact_form`, and `subscribe_form`. does not offer those three on pages or posts. Saved entries can still contain them.
+The schema also defines `buttons`, `contact_form`, and `subscribe_form`. The page list and the post list do not include those three. Saved entries can still contain them.
 
 ## This version
 
-- 21 block types, with the same slugs and fields as.
+- 21 block types, with the same slugs and fields as the source seed.
 - A native EmDash plugin entry.
-- No Astro block components. Do not import a block component from this package in 0.1.0.
+- Astro components for `accordion`, `banner`, `image`, `quote`, `image_gallery`, `image_title`, `markdown`, `numbers`, `partners`, `sidestory`, and `two_column_text`.
+- `hero`, `cards`, `content_type`, `text_and_image`, `text_and_video`, and `video_embed` are still drawn by the site.
 - No rich-text slash-menu blocks.
 - No sample pages, menus, or media.
 

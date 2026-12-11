@@ -1,0 +1,32 @@
+<h2 class="heading-two">
+	<slot />
+</h2>
+<svg class="heading-two__bar" viewBox="0 0 200 20" aria-hidden="true">
+	<polygon
+		fill="currentColor"
+		points="12.8,0.1 195.9,0.1 187.2,19.9 4.1,19.9"
+	/>
+</svg>
+
+<style>
+	.heading-two {
+		margin-bottom: 0;
+	}
+
+	.heading-two__bar {
+		display: block;
+		width: 6.25rem;
+		height: auto;
+		aspect-ratio: 10;
+		margin-top: var(--spacing-half);
+		margin-bottom: var(--spacing-single);
+		color: var(--heading-two-bar, var(--color-primary));
+	}
+
+	/* Tablet styles */
+	@media (width >= 768px) {
+		.heading-two__bar {
+			width: 12.5rem;
+		}
+	}
+</style>

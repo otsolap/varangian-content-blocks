@@ -1,0 +1,322 @@
+---
+import ImageGallery from './ImageGallery.astro';
+import { links, type ButtonLink, type ThemeImage } from '../../lib/blocks';
+
+interface Props {
+	title?: string;
+	description?: string;
+	buttons?: readonly ButtonLink[];
+	selectTheme?: 'primary' | 'secondary' | 'tertiary';
+	images: readonly ThemeImage[];
+}
+
+const {
+	title,
+	description,
+	buttons = [],
+	selectTheme = 'primary',
+	images,
+} = Astro.props;
+const items = images.filter((image) => image.src);
+const actions = links(buttons);
+const showCopy = Boolean(description) || actions.length > 0;
+const showIntro = Boolean(title) || showCopy;
+const showMarks = selectTheme === 'secondary' || selectTheme === 'tertiary';
+---
+
+{(showIntro || items.length > 0) && (
+	<section
+		class:list={['image-gallery-band', `image-gallery-band--${selectTheme}`]}
+	>
+		<svg
+			class="image-gallery-band__cut image-gallery-band__cut--start"
+			viewBox="0 0 400 100"
+			preserveAspectRatio="none"
+			aria-hidden="true"
+		>
+			<polygon fill="currentColor" points="0,0 400,0 280,100 0,100" />
+		</svg>
+		{showMarks && (
+			<svg
+				class="image-gallery-band__mark image-gallery-band__mark--start"
+				viewBox="0 0 200 100"
+				preserveAspectRatio="xMinYMax slice"
+				aria-hidden="true"
+			>
+				<polygon fill="currentColor" points="60,0 200,0 200,100 1,100" />
+			</svg>
+		)}
+		<div class="image-gallery-band__layout">
+			{showIntro && (
+				<div class="image-gallery-band__intro">
+					{title && (
+						<div class="image-gallery-band__heading">
+							<h2 class="image-gallery-band__title">{title}</h2>
+							<svg
+								class="image-gallery-band__bar"
+								viewBox="0 0 200 20"
+								aria-hidden="true"
+							>
+								<polygon
+									fill="currentColor"
+									points="12.8,0.1 195.9,0.1 187.2,19.9 4.1,19.9"
+								/>
+							</svg>
+						</div>
+					)}
+					{showCopy && (
+						<div class="image-gallery-band__copy">
+							{description && (
+								<p class="image-gallery-band__description">{description}</p>
+							)}
+							{actions.length > 0 && (
+								<div class="image-gallery-band__actions">
+									{actions.map((button) => (
+										<a
+											class:list={['button', `button--${button.selectTheme}`]}
+											href={button.href}
+											target={button.isExternal ? '_blank' : undefined}
+											rel={button.isExternal ? 'noreferrer' : undefined}
+										>
+											{button.title}
+										</a>
+									))}
+								</div>
+							)}
+						</div>
+					)}
+				</div>
+			)}
+			{items.length > 0 && <ImageGallery images={items} />}
+		</div>
+		{showMarks && (
+			<svg
+				class="image-gallery-band__mark image-gallery-band__mark--end"
+				viewBox="0 0 200 100"
+				preserveAspectRatio="xMaxYMin slice"
+				aria-hidden="true"
+			>
+				<polygon fill="currentColor" points="0,0 199,0 140,100 0,100" />
+			</svg>
+		)}
+		<svg
+			class="image-gallery-band__cut image-gallery-band__cut--end"
+			viewBox="0 0 400 100"
+			preserveAspectRatio="none"
+			aria-hidden="true"
+		>
+			<polygon fill="currentColor" points="0,0 280,0 400,100 0,100" />
+		</svg>
+	</section>
+)}
+
+<style>
+	.image-gallery-band {
+		--image-gallery-edge: 3.125rem;
+		--image-gallery-cut: 1.5rem;
+		--image-gallery-fill: var(--color-white);
+		--image-gallery-ink: var(--color-black);
+		--image-gallery-accent: var(--color-secondary);
+		position: relative;
+		width: 100%;
+		max-width: none;
+		margin: var(--spacing-double) 0;
+		padding: 0;
+		overflow: visible;
+		color: var(--image-gallery-ink);
+		background-color: var(--image-gallery-fill);
+	}
+
+	.image-gallery-band--secondary {
+		--image-gallery-fill: var(--color-secondary);
+		--image-gallery-ink: var(--color-white);
+		--image-gallery-accent: var(--color-tertiary-light);
+		--image-gallery-mark: var(--color-tertiary);
+	}
+
+	.image-gallery-band--tertiary {
+		--image-gallery-fill: var(--color-tertiary);
+		--image-gallery-ink: var(--color-black);
+		--image-gallery-accent: var(--color-secondary);
+		--image-gallery-mark: var(--color-secondary);
+	}
+
+	.image-gallery-band__cut,
+	.image-gallery-band__mark {
+		position: absolute;
+		display: block;
+		pointer-events: none;
+	}
+
+	.image-gallery-band__cut {
+		z-index: 0;
+		height: var(--image-gallery-cut);
+		color: var(--color-white);
+	}
+
+	.image-gallery-band__mark {
+		z-index: 2;
+		height: var(--image-gallery-edge);
+		color: var(--image-gallery-mark);
+	}
+
+	.image-gallery-band__cut--start {
+		top: 0;
+		right: 0;
+		width: 9rem;
+		transform: scaleX(-1);
+	}
+
+	.image-gallery-band__mark--start {
+		top: 0;
+		left: 0;
+		width: 20%;
+		transform: translateY(-60%) scaleX(-1);
+	}
+
+	.image-gallery-band__mark--end {
+		bottom: 0;
+		right: 0;
+		width: 10%;
+		transform: translateY(30%) scaleX(-1);
+	}
+
+	.image-gallery-band__cut--end {
+		bottom: 0;
+		left: 0;
+		width: 11rem;
+	}
+
+	.image-gallery-band:last-child {
+		margin-bottom: 0;
+	}
+
+	.image-gallery-band:last-child .image-gallery-band__mark--end,
+	.image-gallery-band:last-child .image-gallery-band__cut--end {
+		display: none;
+	}
+
+	.image-gallery-band:last-child .image-gallery-band__layout {
+		padding-bottom: var(--section-space);
+	}
+
+	.image-gallery-band__layout {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-double);
+		width: 100%;
+		max-width: var(--container-desktop);
+		margin-right: auto;
+		margin-left: auto;
+		padding-block: var(--section-space);
+		padding-inline: var(--spacing-double);
+		padding-bottom: calc(var(--section-space) + var(--image-gallery-cut));
+	}
+
+	.image-gallery-band__intro,
+	.image-gallery-band__heading,
+	.image-gallery-band__copy,
+	.image-gallery-band__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+
+	.image-gallery-band__intro,
+	.image-gallery-band__copy {
+		gap: var(--spacing-double);
+	}
+
+	.image-gallery-band__heading {
+		gap: var(--spacing-half);
+	}
+
+	.image-gallery-band__title,
+	.image-gallery-band__description {
+		margin: 0;
+		color: inherit;
+	}
+
+	.image-gallery-band__title {
+		font-size: var(--heading-section-title-large-size);
+		line-height: var(--heading-section-title-large-line-height);
+	}
+
+	.image-gallery-band__bar {
+		display: block;
+		width: 6.25rem;
+		height: auto;
+		color: var(--image-gallery-accent);
+	}
+
+	.image-gallery-band__actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--spacing-half);
+	}
+
+	.image-gallery-band--secondary
+		.image-gallery-band__actions
+		.button--transparent,
+	.image-gallery-band--secondary .image-gallery-band__actions .button--link {
+		color: var(--color-white);
+	}
+
+	.image-gallery-band__layout :global(.image-gallery) {
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.image-gallery-band__layout :global(.image-gallery__list) {
+		justify-content: flex-start;
+	}
+
+	@media (width >= 768px) {
+		.image-gallery-band {
+			--image-gallery-edge: 6.25rem;
+			--image-gallery-cut: 2.25rem;
+			margin-top: var(--spacing-quadruple);
+		}
+
+		.image-gallery-band__cut--start {
+			width: 16rem;
+		}
+
+		.image-gallery-band__cut--end {
+			width: 22rem;
+		}
+
+		.image-gallery-band__layout {
+			gap: var(--spacing-quadruple);
+		}
+
+		.image-gallery-band--secondary .image-gallery-band__layout,
+		.image-gallery-band--tertiary .image-gallery-band__layout {
+			padding-top: calc(var(--section-space) + var(--spacing-double));
+		}
+
+		.image-gallery-band__intro {
+			flex-direction: row;
+			gap: var(--spacing-quadruple);
+		}
+
+		.image-gallery-band__heading {
+			flex: 0 0 36%;
+		}
+
+		.image-gallery-band__copy {
+			flex: 1 1 auto;
+		}
+	}
+
+	@media (width >= 1280px) {
+		.image-gallery-band__mark--start {
+			width: 15%;
+		}
+	}
+</style>

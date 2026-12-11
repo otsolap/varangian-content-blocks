@@ -1,0 +1,99 @@
+---
+import { hasPortableText } from '../../lib/blocks';
+import MarkdownBlock from './MarkdownBlock.astro';
+
+interface Props {
+	left?: unknown;
+	right?: unknown;
+	selectTheme?: 'primary' | 'secondary' | 'tertiary';
+}
+
+const { left, right, selectTheme = 'primary' } = Astro.props;
+const showLeft = hasPortableText(left);
+const showRight = hasPortableText(right);
+const show = showLeft || showRight;
+---
+
+{show && (
+	<section class:list={['two-column-text', `two-column-text--${selectTheme}`]}>
+		<div
+			class:list={[
+				'two-column-text__layout',
+				{ 'two-column-text__layout--split': showLeft && showRight },
+			]}
+		>
+			{showLeft && (
+				<div class="two-column-text__column">
+					<MarkdownBlock body={left} />
+				</div>
+			)}
+			{showRight && (
+				<div class="two-column-text__column">
+					<MarkdownBlock body={right} />
+				</div>
+			)}
+		</div>
+	</section>
+)}
+
+<style>
+	.two-column-text {
+		--two-column-text-fill: var(--color-white);
+		--two-column-text-ink: var(--color-black);
+		--heading-two-bar: var(--color-primary);
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		color: var(--two-column-text-ink);
+		background-color: var(--two-column-text-fill);
+	}
+
+	.two-column-text--secondary {
+		--two-column-text-fill: var(--color-secondary);
+		--two-column-text-ink: var(--color-white);
+		--heading-two-bar: var(--color-tertiary-light);
+	}
+
+	.two-column-text--tertiary {
+		--two-column-text-fill: var(--color-tertiary);
+		--two-column-text-ink: var(--color-black);
+		--heading-two-bar: var(--color-secondary);
+	}
+
+	.two-column-text__layout {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-double);
+		width: 100%;
+		max-width: var(--container-desktop);
+		margin-right: auto;
+		margin-left: auto;
+		padding-block: var(--section-space);
+		padding-inline: var(--spacing-double);
+	}
+
+	.two-column-text__column {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.two-column-text__column :global(.markdown-block) {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	/* Tablet styles */
+	@media (width >= 768px) {
+		.two-column-text__layout--split {
+			flex-direction: row;
+			align-items: start;
+		}
+
+		.two-column-text__layout--split .two-column-text__column {
+			flex: 1 1 0;
+		}
+	}
+</style>

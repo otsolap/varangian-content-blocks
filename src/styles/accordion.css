@@ -1,0 +1,19 @@
+.accordion__item {
+	color: var(--color-black);
+	background-color: var(--color-white);
+	border-color: var(--color-black);
+}
+
+.accordion__panel {
+	color: var(--color-black);
+	background-color: var(--color-secondary-light);
+}
+
+.accordion__panel--open {
+	border-color: var(--color-black);
+}
+
+.accordion__item--open {
+	color: var(--color-black);
+	background-color: var(--color-primary);
+}

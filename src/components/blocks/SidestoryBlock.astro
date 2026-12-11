@@ -1,0 +1,33 @@
+---
+import { PortableText } from 'emdash/ui';
+import { hasPortableText, withoutHeadings } from '../../lib/blocks';
+
+interface Props {
+	title?: string;
+	body?: unknown;
+	labelId?: string;
+}
+
+const { title, body, labelId } = Astro.props;
+const bodyWithoutHeadings = withoutHeadings(body);
+const source = Array.isArray(bodyWithoutHeadings)
+	? bodyWithoutHeadings
+	: undefined;
+const showBody = hasPortableText(source);
+const show = Boolean(title || showBody);
+---
+
+{show && (
+	<aside class="sidestory" aria-labelledby={title ? labelId : undefined}>
+		{title && (
+			<h2 class="sidestory__title" id={labelId}>
+				{title}
+			</h2>
+		)}
+		{showBody && (
+			<div class="sidestory__body">
+				<PortableText value={source} />
+			</div>
+		)}
+	</aside>
+)}

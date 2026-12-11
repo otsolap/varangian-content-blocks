@@ -1,0 +1,133 @@
+---
+import ContentImage from 'varangian-theme/components/ContentImage.astro';
+import { hasRenderableImage } from 'varangian-theme/lib/images';
+import type { PartnerLogo } from '../../lib/blocks';
+import HeadingTwo from './HeadingTwo.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	logos: readonly PartnerLogo[];
+}
+
+const { title, description, logos } = Astro.props;
+const items = logos.filter((logo) => hasRenderableImage(logo.src));
+const showHeader = Boolean(title || description);
+const show = showHeader || items.length > 0;
+---
+
+{show && (
+	<section class="partners">
+		{showHeader && (
+			<header class="partners__header">
+				{title && <HeadingTwo>{title}</HeadingTwo>}
+				{description && <p class="partners__description">{description}</p>}
+			</header>
+		)}
+		{items.length > 0 && (
+			<ul class="partners__list">
+				{items.map((logo) => {
+					const image = (
+						<ContentImage
+							class="partners__logo"
+							src={logo.src}
+							alt={logo.alt}
+							width={logo.width}
+							height={logo.height}
+							fit="contain"
+							layout="none"
+						/>
+					);
+
+					return (
+						<li class="partners__item">
+							{logo.href ? (
+								<a
+									class="partners__link"
+									href={logo.href}
+									target="_blank"
+									rel="noreferrer"
+								>
+									{image}
+								</a>
+							) : (
+								image
+							)}
+						</li>
+					);
+				})}
+			</ul>
+		)}
+	</section>
+)}
+
+<style>
+	.partners {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-double);
+	}
+
+	.partners__header {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--spacing-half);
+		min-width: 0;
+	}
+
+	.partners__description {
+		margin: 0;
+	}
+
+	.partners__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-evenly;
+		gap: var(--spacing-double);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.partners__item {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		max-width: 100%;
+		min-width: 0;
+	}
+
+	.partners__link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		max-width: 100%;
+		min-inline-size: 1.5rem;
+		min-block-size: 1.5rem;
+		padding: var(--spacing-half);
+	}
+
+	.partners__link:focus-visible {
+		outline: 0.125rem solid var(--color-secondary);
+		outline-offset: 0.125rem;
+	}
+
+	.partners__item :global(img) {
+		display: block;
+		width: auto;
+		max-width: min(14rem, 100%);
+		height: auto;
+		max-height: 5rem;
+		object-fit: contain;
+	}
+
+	/* Tablet styles */
+	@media (width >= 768px) {
+		.partners__item :global(img) {
+			max-width: min(18rem, 100%);
+			max-height: 6.25rem;
+		}
+	}
+</style>

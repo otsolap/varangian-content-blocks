@@ -1,0 +1,138 @@
+---
+import { PortableText } from 'emdash/ui';
+import { hasPortableText, links, type ButtonLink } from '../../lib/blocks';
+import HeadingTwo from './HeadingTwo.astro';
+
+interface Props {
+	body?: unknown;
+	buttons?: readonly ButtonLink[];
+}
+
+const { body, buttons = [] } = Astro.props;
+const visibleButtons = links(buttons);
+const source = Array.isArray(body) ? body : undefined;
+const show = Boolean(hasPortableText(body) || visibleButtons.length);
+---
+
+{show && (
+	<section class="markdown-block">
+		{source && (
+			<PortableText
+				value={source}
+				components={{ block: { h1: HeadingTwo, h2: HeadingTwo } }}
+			/>
+		)}
+		{visibleButtons.length > 0 && (
+			<div class="markdown-block__buttons">
+				{visibleButtons.map((button) => (
+					<a
+						class:list={['button', `button--${button.selectTheme}`]}
+						href={button.href}
+						target={button.isExternal ? '_blank' : undefined}
+						rel={button.isExternal ? 'noreferrer' : undefined}
+					>
+						{button.title}
+					</a>
+				))}
+			</div>
+		)}
+	</section>
+)}
+
+<script>
+	const blocks = document.querySelectorAll('.markdown-block');
+
+	for (const block of blocks) {
+		for (const table of block.querySelectorAll('table')) {
+			markTableRegion(table);
+		}
+	}
+
+	function markTableRegion(table) {
+		const region = scrollRegion(table);
+		if (!region) return;
+		region.classList.add('table-wrapper');
+		region.tabIndex = 0;
+		if (!region.hasAttribute('role')) region.setAttribute('role', 'region');
+		if (
+			!region.hasAttribute('aria-label') &&
+			!region.hasAttribute('aria-labelledby')
+		) {
+			region.setAttribute('aria-label', regionName(region));
+		}
+	}
+
+	function scrollRegion(table) {
+		if (!(table instanceof HTMLTableElement)) return null;
+		if (table.closest('[contenteditable="true"]')) return null;
+
+		const current = table.closest('.emdash-table-wrapper, .table-wrapper');
+		const block = table.closest('.markdown-block');
+		if (current instanceof HTMLElement && block?.contains(current))
+			return current;
+
+		const parent = table.parentNode;
+		if (!parent) return null;
+		const region = document.createElement('div');
+		region.className = 'table-wrapper';
+		parent.insertBefore(region, table);
+		region.append(table);
+		return region;
+	}
+
+	function plainText(value) {
+		return (value ?? '').replace(/\s+/g, ' ').trim();
+	}
+
+	function regionName(region) {
+		const captionText = plainText(region.querySelector('caption')?.textContent);
+		if (captionText) return captionText;
+
+		const headers = [...region.querySelectorAll('thead th')]
+			.map((cell) => plainText(cell.textContent))
+			.filter(Boolean);
+		return headers.length ? headers.join(', ') : 'Table';
+	}
+</script>
+
+<style>
+	.markdown-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-single);
+		width: 100%;
+		margin-right: auto;
+		margin-left: auto;
+	}
+
+	.markdown-block :global(ul),
+	.markdown-block :global(ol) {
+		padding-left: var(--spacing-single);
+	}
+
+	.markdown-block :global(.emdash-table-wrapper),
+	.markdown-block :global(.table-wrapper) {
+		overflow-inline: auto;
+		overflow-block: visible;
+		max-inline-size: 100%;
+		overscroll-behavior-inline: contain;
+	}
+
+	.markdown-block :global(.emdash-table-wrapper:focus-visible),
+	.markdown-block :global(.table-wrapper:focus-visible) {
+		outline: 0.125rem solid var(--color-primary);
+		outline-offset: 0.125rem;
+	}
+
+	.markdown-block__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-single);
+	}
+
+	@media (width >= 1280px) {
+		.markdown-block {
+			max-width: var(--container-desktop);
+		}
+	}
+</style>

@@ -1,0 +1,27 @@
+.image-block__dialog,
+.image-block__close {
+	color: var(--color-white);
+	background-color: var(--color-black);
+	border-color: var(--color-white);
+}
+
+.image-block__dialog {
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	overscroll-behavior: contain;
+}
+
+.image-block__dialog::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+
+.image-block__trigger:hover {
+	transform: none;
+	opacity: 1;
+}
+
+.image-block__caption {
+	font-weight: 700;
+}
