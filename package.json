@@ -4,6 +4,10 @@
 	"private": true,
 	"license": "MIT",
 	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/otsolap/varangian-content-blocks.git"
+	},
 	"description": "EmDash page block types for Varangian sites.",
 	"exports": {
 		".": "./src/index.ts",

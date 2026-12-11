@@ -1,6 +1,6 @@
 # varangian-content-blocks
 
-EmDash page blocks for Varangian sites. The block types come from Terramek. A site keeps its own pages, posts, and media.
+EmDash page blocks for Varangian sites. A site keeps its own pages, posts, and media.
 
 Version 0.1.0 ships the block type schema and the native plugin entry. It does not ship Astro components yet. A site still draws each block with its own components.
 
@@ -8,7 +8,7 @@ A site without EmDash does not install this package. Those sites use the blocks 
 
 ## Package
 
-The npm package name is `varangian-content-blocks`.
+The npm package name is `varangian-content-blocks`. The source is [otsolap/varangian-content-blocks](https://github.com/otsolap/varangian-content-blocks).
 
 ```
 npm install varangian-content-blocks
@@ -48,7 +48,7 @@ import blockTypes from 'varangian-content-blocks/schema/block-types.json' with {
 
 `blockTypes` is the seed `blockTypes` array. Copy it into the site seed. A new database reads that seed once.
 
-`pageBlockTypes` is the Terramek page list. `postBlockTypes` is the Terramek post list. A site can use either list, or a shorter one, on a collection `blocks` field.
+`pageBlockTypes` is the page list. `postBlockTypes` is the post list. A site can use either list, or a shorter one, on a collection `blocks` field.
 
 ```js
 import {
@@ -63,7 +63,7 @@ Editor labels are in Finnish. The slugs stay in English. Those slugs are the sto
 
 ## Block types
 
-Pages on Terramek allow these types:
+Pages on allow these types:
 
 | Slug | Role |
 | --- | --- |
@@ -82,7 +82,7 @@ Pages on Terramek allow these types:
 | `content_type` | A titled list of pages or posts |
 | `numbers` | A title and a row of figures |
 
-Posts on Terramek allow these types:
+Posts on allow these types:
 
 | Slug | Role |
 | --- | --- |
@@ -94,11 +94,11 @@ Posts on Terramek allow these types:
 | `quote` | A quotation |
 | `sidestory` | A short rich-text aside |
 
-The schema also defines `buttons`, `contact_form`, and `subscribe_form`. Terramek does not offer those three on pages or posts. Saved entries can still contain them.
+The schema also defines `buttons`, `contact_form`, and `subscribe_form`. does not offer those three on pages or posts. Saved entries can still contain them.
 
 ## This version
 
-- 21 block types, with the same slugs and fields as Terramek.
+- 21 block types, with the same slugs and fields as.
 - A native EmDash plugin entry.
 - No Astro block components. Do not import a block component from this package in 0.1.0.
 - No rich-text slash-menu blocks.
