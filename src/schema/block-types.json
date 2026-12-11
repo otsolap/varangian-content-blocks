@@ -1,0 +1,1095 @@
+[
+	{
+		"slug": "hero",
+		"label": "Herokuva",
+		"description": "Otsikko, kuvaus, kuva ja painikkeet.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "image",
+						"label": "Kuva",
+						"type": "image"
+					},
+					{
+						"slug": "align_image",
+						"label": "Kuvan puoli",
+						"type": "select",
+						"validation": {
+							"options": [
+								"left",
+								"right"
+							]
+						},
+						"defaultValue": "left"
+					},
+					{
+						"slug": "media_width",
+						"label": "Täysleveä kuva",
+						"type": "boolean",
+						"defaultValue": false
+					},
+					{
+						"slug": "buttons",
+						"label": "Painikkeet",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "title",
+									"label": "Teksti",
+									"type": "string"
+								},
+								{
+									"slug": "href",
+									"label": "Osoite",
+									"type": "url"
+								},
+								{
+									"slug": "select_theme",
+									"label": "Teema",
+									"type": "select",
+									"options": [
+										"primary",
+										"secondary",
+										"tertiary",
+										"link"
+									]
+								},
+								{
+									"slug": "is_external",
+									"label": "Ulkoinen linkki",
+									"type": "boolean"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "hero_carousel",
+		"label": "Herokaruselli",
+		"description": "Otsikko, kuvaus, painikkeet, asettelu ja kuvat.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "buttons",
+						"label": "Painikkeet",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "title",
+									"label": "Teksti",
+									"type": "string"
+								},
+								{
+									"slug": "href",
+									"label": "Osoite",
+									"type": "url"
+								},
+								{
+									"slug": "select_theme",
+									"label": "Teema",
+									"type": "select",
+									"options": [
+										"primary",
+										"secondary",
+										"tertiary",
+										"link"
+									]
+								},
+								{
+									"slug": "is_external",
+									"label": "Ulkoinen linkki",
+									"type": "boolean"
+								}
+							]
+						}
+					},
+					{
+						"slug": "layout",
+						"label": "Kuvan asettelu",
+						"type": "select",
+						"validation": {
+							"options": [
+								"left",
+								"right",
+								"full"
+							]
+						},
+						"defaultValue": "full"
+					},
+					{
+						"slug": "images",
+						"label": "Kuvat",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "image",
+									"label": "Kuva",
+									"type": "image"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "banner",
+		"label": "Banneri",
+		"description": "Otsikko, kuvaus, kuva ja yksi painike.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "image",
+						"label": "Kuva",
+						"type": "image"
+					},
+					{
+						"slug": "button_title",
+						"label": "Painikkeen teksti",
+						"type": "string"
+					},
+					{
+						"slug": "button_href",
+						"label": "Painikkeen osoite",
+						"type": "url"
+					},
+					{
+						"slug": "button_theme",
+						"label": "Painikkeen teema",
+						"type": "select",
+						"validation": {
+							"options": [
+								"primary",
+								"secondary",
+								"tertiary",
+								"link"
+							]
+						},
+						"defaultValue": "primary"
+					},
+					{
+						"slug": "button_external",
+						"label": "Ulkoinen linkki",
+						"type": "boolean",
+						"defaultValue": false
+					},
+					{
+						"slug": "select_theme",
+						"label": "Teema",
+						"type": "select",
+						"validation": {
+							"options": [
+								"primary",
+								"secondary",
+								"tertiary"
+							]
+						},
+						"defaultValue": "secondary"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "cards",
+		"label": "Kortit",
+		"description": "Otsikko ja korttilista.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "cards",
+						"label": "Kortit",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "title",
+									"label": "Otsikko",
+									"type": "string",
+									"required": true
+								},
+								{
+									"slug": "description",
+									"label": "Kuvaus",
+									"type": "text"
+								},
+								{
+									"slug": "image",
+									"label": "Kuva",
+									"type": "image"
+								},
+								{
+									"slug": "href",
+									"label": "Linkki",
+									"type": "url"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "image_title",
+		"label": "Täysleveä kuva",
+		"description": "Täysleveä kuva ja otsikko.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "image",
+						"label": "Kuva",
+						"type": "image"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "markdown",
+		"label": "Teksti",
+		"description": "Muotoiltu teksti.",
+		"category": "Lohkot",
+		"currentVersion": 2,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "body",
+						"label": "Teksti",
+						"type": "portableText"
+					}
+				]
+			},
+			{
+				"version": 2,
+				"fields": [
+					{
+						"slug": "body",
+						"label": "Teksti",
+						"type": "portableText"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "text_and_image",
+		"label": "Teksti ja kuva",
+		"description": "Muotoiltu teksti, kuva ja teema.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "body",
+						"label": "Teksti",
+						"type": "portableText"
+					},
+					{
+						"slug": "image",
+						"label": "Kuva",
+						"type": "image"
+					},
+					{
+						"slug": "image_alt",
+						"label": "Kuvan alt-teksti",
+						"type": "string"
+					},
+					{
+						"slug": "align_image",
+						"label": "Kuvan puoli",
+						"type": "select",
+						"validation": {
+							"options": [
+								"left",
+								"right"
+							]
+						},
+						"defaultValue": "left"
+					},
+					{
+						"slug": "image_style",
+						"label": "Kuvan tyyli",
+						"type": "select",
+						"validation": {
+							"options": [
+								"default",
+								"brand"
+							]
+						},
+						"defaultValue": "default"
+					},
+					{
+						"slug": "select_theme",
+						"label": "Teema",
+						"type": "select",
+						"validation": {
+							"options": [
+								"primary",
+								"secondary",
+								"tertiary"
+							]
+						},
+						"defaultValue": "primary"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "text_and_video",
+		"label": "Teksti ja video",
+		"description": "Muotoiltu teksti, video ja teema.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "body",
+						"label": "Teksti",
+						"type": "portableText"
+					},
+					{
+						"slug": "url",
+						"label": "YouTube-osoite",
+						"type": "url"
+					},
+					{
+						"slug": "autoplay",
+						"label": "Automaattinen toisto. Video alkaa ilman ääntä, eikä säätimiä näy.",
+						"type": "boolean"
+					},
+					{
+						"slug": "align_image",
+						"label": "Videon puoli",
+						"type": "select",
+						"validation": {
+							"options": [
+								"left",
+								"right"
+							]
+						},
+						"defaultValue": "left"
+					},
+					{
+						"slug": "image_style",
+						"label": "Videon tyyli",
+						"type": "select",
+						"validation": {
+							"options": [
+								"default",
+								"brand"
+							]
+						},
+						"defaultValue": "default"
+					},
+					{
+						"slug": "select_theme",
+						"label": "Teema",
+						"type": "select",
+						"validation": {
+							"options": [
+								"primary",
+								"secondary",
+								"tertiary"
+							]
+						},
+						"defaultValue": "primary"
+					}
+				]
+			},
+			{
+				"version": 2,
+				"fields": [
+					{
+						"slug": "body",
+						"label": "Teksti",
+						"type": "portableText"
+					},
+					{
+						"slug": "url",
+						"label": "YouTube-osoite",
+						"type": "url"
+					},
+					{
+						"slug": "autoplay",
+						"label": "Automaattinen toisto. Video alkaa ilman ääntä, eikä säätimiä näy.",
+						"type": "boolean"
+					},
+					{
+						"slug": "align_image",
+						"label": "Videon puoli",
+						"type": "select",
+						"validation": {
+							"options": [
+								"left",
+								"right"
+							]
+						},
+						"defaultValue": "left"
+					},
+					{
+						"slug": "select_theme",
+						"label": "Teema",
+						"type": "select",
+						"validation": {
+							"options": [
+								"primary",
+								"secondary",
+								"tertiary"
+							]
+						},
+						"defaultValue": "primary"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "two_column_text",
+		"label": "2-sarakkeen tekstikentät",
+		"description": "Kaksi tekstikenttää ja taustaväri.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "left",
+						"label": "Vasen teksti",
+						"type": "portableText"
+					},
+					{
+						"slug": "right",
+						"label": "Oikea teksti",
+						"type": "portableText"
+					},
+					{
+						"slug": "select_theme",
+						"label": "Taustaväri",
+						"type": "select",
+						"validation": {
+							"options": [
+								"primary",
+								"secondary",
+								"tertiary"
+							]
+						},
+						"defaultValue": "primary"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "accordion",
+		"label": "Haitari",
+		"description": "Otsikko ja avattavat kohdat.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "items",
+						"label": "Kohdat",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "title",
+									"label": "Otsikko",
+									"type": "string",
+									"required": true
+								},
+								{
+									"slug": "description",
+									"label": "Teksti",
+									"type": "text"
+								},
+								{
+									"slug": "open",
+									"label": "Auki",
+									"type": "boolean"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "buttons",
+		"label": "Painikkeet",
+		"description": "Otsikko ja painikelista.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "buttons",
+						"label": "Painikkeet",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "title",
+									"label": "Teksti",
+									"type": "string"
+								},
+								{
+									"slug": "href",
+									"label": "Osoite",
+									"type": "url"
+								},
+								{
+									"slug": "select_theme",
+									"label": "Teema",
+									"type": "select",
+									"options": [
+										"primary",
+										"secondary",
+										"tertiary",
+										"link"
+									]
+								},
+								{
+									"slug": "is_external",
+									"label": "Ulkoinen linkki",
+									"type": "boolean"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "quote",
+		"label": "Lainaus",
+		"description": "Lainaus, kirjoittaja, lähde ja teema.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Lainaus",
+						"type": "text"
+					},
+					{
+						"slug": "author",
+						"label": "Kirjoittaja",
+						"type": "string"
+					},
+					{
+						"slug": "source",
+						"label": "Lähde",
+						"type": "string"
+					},
+					{
+						"slug": "select_theme",
+						"label": "Teema",
+						"type": "select",
+						"validation": {
+							"options": [
+								"primary",
+								"secondary",
+								"tertiary",
+								"transparent"
+							]
+						},
+						"defaultValue": "secondary"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "sidestory",
+		"label": "Sidestory",
+		"description": "Otsikko ja teksti artikkelin sivussa. Tekstissä ei ole otsikoita.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "body",
+						"label": "Teksti",
+						"type": "portableText"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "image",
+		"label": "Kuva",
+		"description": "Kuva, kuvateksti ja suurennus.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "image",
+						"label": "Kuva",
+						"type": "image"
+					},
+					{
+						"slug": "caption",
+						"label": "Kuvateksti",
+						"type": "string"
+					},
+					{
+						"slug": "open_large",
+						"label": "Avaa suurena",
+						"type": "boolean",
+						"defaultValue": false
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "image_gallery",
+		"label": "Kuvagalleria",
+		"description": "Otsikko, kuvaus, painikkeet, teema ja kuvat.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "buttons",
+						"label": "Painikkeet",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "title",
+									"label": "Teksti",
+									"type": "string"
+								},
+								{
+									"slug": "href",
+									"label": "Osoite",
+									"type": "url"
+								},
+								{
+									"slug": "select_theme",
+									"label": "Teema",
+									"type": "select",
+									"options": [
+										"primary",
+										"secondary",
+										"tertiary",
+										"link"
+									]
+								},
+								{
+									"slug": "is_external",
+									"label": "Ulkoinen linkki",
+									"type": "boolean"
+								}
+							]
+						}
+					},
+					{
+						"slug": "select_theme",
+						"label": "Teema",
+						"type": "select",
+						"validation": {
+							"options": [
+								"primary",
+								"secondary",
+								"tertiary"
+							]
+						},
+						"defaultValue": "primary"
+					},
+					{
+						"slug": "images",
+						"label": "Kuvat",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "image",
+									"label": "Kuva",
+									"type": "image"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "partners",
+		"label": "Kumppanit",
+		"description": "Otsikko, kuvaus ja linkitetyt logot.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "logos",
+						"label": "Logot",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "image",
+									"label": "Logo",
+									"type": "image",
+									"required": true
+								},
+								{
+									"slug": "title",
+									"label": "Otsikko",
+									"type": "string"
+								},
+								{
+									"slug": "href",
+									"label": "Linkki",
+									"type": "url"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "video_embed",
+		"label": "Video",
+		"description": "YouTube-osoite.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "url",
+						"label": "YouTube-osoite",
+						"type": "url"
+					},
+					{
+						"slug": "autoplay",
+						"label": "Automaattinen toisto. Video alkaa ilman ääntä, eikä säätimiä näy.",
+						"type": "boolean"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "contact_form",
+		"label": "Yhteydenottolomake",
+		"description": "Otsikko ja lomakkeen viestit.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "success_message",
+						"label": "Onnistumisviesti",
+						"type": "string"
+					},
+					{
+						"slug": "error_message",
+						"label": "Virheviesti",
+						"type": "string"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "subscribe_form",
+		"label": "Tilauslomake",
+		"description": "Otsikko ja lomakkeen viestit.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "placeholder",
+						"label": "Paikkateksti",
+						"type": "string"
+					},
+					{
+						"slug": "button_title",
+						"label": "Painikkeen teksti",
+						"type": "string"
+					},
+					{
+						"slug": "success_message",
+						"label": "Onnistumisviesti",
+						"type": "string"
+					},
+					{
+						"slug": "error_message",
+						"label": "Virheviesti",
+						"type": "string"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "content_type",
+		"label": "Sisältötyyppi",
+		"description": "Otsikko, kuvaus, sisältötyyppi ja suodattimet.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "description",
+						"label": "Kuvaus",
+						"type": "text"
+					},
+					{
+						"slug": "type",
+						"label": "Tyyppi",
+						"type": "select",
+						"validation": {
+							"options": [
+								"pages",
+								"posts",
+								"both"
+							]
+						}
+					},
+					{
+						"slug": "filters",
+						"label": "Suodattimet",
+						"type": "text"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "numbers",
+		"label": "Numeroina",
+		"description": "Otsikko ja laskettavat luvut.",
+		"category": "Lohkot",
+		"currentVersion": 1,
+		"versions": [
+			{
+				"version": 1,
+				"fields": [
+					{
+						"slug": "title",
+						"label": "Otsikko",
+						"type": "string"
+					},
+					{
+						"slug": "items",
+						"label": "Luvut",
+						"type": "repeater",
+						"validation": {
+							"subFields": [
+								{
+									"slug": "value",
+									"label": "Arvo",
+									"type": "number",
+									"required": true
+								},
+								{
+									"slug": "value_type",
+									"label": "Arvon tyyppi",
+									"type": "string"
+								},
+								{
+									"slug": "title",
+									"label": "Otsikko",
+									"type": "string"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	}
+]

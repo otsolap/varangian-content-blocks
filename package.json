@@ -1,0 +1,20 @@
+{
+	"name": "varangian-content-blocks",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"description": "EmDash page block types for Varangian sites.",
+	"exports": {
+		".": "./src/index.ts",
+		"./plugin": "./src/plugin.ts",
+		"./schema/block-types.json": "./src/schema/block-types.json",
+		"./schema/allowed-types": "./src/schema/allowed-types.ts",
+		"./*": "./src/*"
+	},
+	"peerDependencies": {
+		"astro": "^7.3.0",
+		"emdash": "^1.7.0",
+		"varangian-theme": "*"
+	}
+}
