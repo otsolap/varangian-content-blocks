@@ -1,0 +1,49 @@
+---
+import { hasRenderableImage } from 'varangian-theme/lib/images';
+import type { CardItem } from '../../lib/blocks';
+import AstroPhoto from '../AstroPhoto.astro';
+
+interface Props extends CardItem {
+	heading?: 'h2' | 'h3';
+}
+
+const { title, description, href, image, heading = 'h2' } = Astro.props;
+const Title = heading;
+const showImage = hasRenderableImage(image?.src);
+---
+
+{
+	href ? (
+		<a class="card-link" href={href}>
+			<article class="card">
+				{showImage && image?.src && (
+					<AstroPhoto
+						class="card__image"
+						src={image.src}
+						alt={image.alt}
+						width={image.width ?? 640}
+						height={image.height ?? 480}
+						frame="page"
+					/>
+				)}
+				{title && <Title>{title}</Title>}
+				{description && <p>{description}</p>}
+			</article>
+		</a>
+	) : (
+		<article class="card">
+			{showImage && image?.src && (
+				<AstroPhoto
+					class="card__image"
+					src={image.src}
+					alt={image.alt}
+					width={image.width ?? 640}
+					height={image.height ?? 480}
+					frame="page"
+				/>
+			)}
+			{title && <Title>{title}</Title>}
+			{description && <p>{description}</p>}
+		</article>
+	)
+}

@@ -100,8 +100,10 @@ The schema also defines `buttons`, `contact_form`, and `subscribe_form`. The pag
 
 - 21 block types, with the same slugs and fields as the source seed.
 - A native EmDash plugin entry.
-- Astro components for `accordion`, `banner`, `image`, `quote`, `image_gallery`, `image_title`, `markdown`, `numbers`, `partners`, `sidestory`, and `two_column_text`.
-- `hero`, `cards`, `content_type`, `text_and_image`, `text_and_video`, and `video_embed` are still drawn by the site.
+- Astro components for the drawn block types.
+- `content_type` draws nothing until the page passes a loader.
+- `cards` draws the stored fields until the page passes a card view and a resolver.
+- A video renders directly until the page passes a gate.
 - No rich-text slash-menu blocks.
 - No sample pages, menus, or media.
 

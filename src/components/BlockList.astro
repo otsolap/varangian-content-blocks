@@ -1,0 +1,289 @@
+---
+import type { CardContentType, CardItem, ThemeImage } from '../lib/blocks';
+import {
+	accordionItems,
+	alignImage,
+	bandTheme,
+	bannerButton,
+	buttonsFrom,
+	cardItems,
+	flag,
+	galleryTheme,
+	heroLayout,
+	imageStyle,
+	imagesFrom,
+	numberItems,
+	optionalText,
+	partnerLogos,
+	quoteTheme,
+	rows,
+	text,
+	themeImage,
+	youtubeEmbedSrc,
+} from '../lib/blocks';
+import Accordion from './blocks/Accordion.astro';
+import Banner from './blocks/Banner.astro';
+import CardsBlock from './blocks/CardsBlock.astro';
+import ContentTypeBlock from './blocks/ContentTypeBlock.astro';
+import Hero from './blocks/Hero.astro';
+import Image from './blocks/Image.astro';
+import ImageGalleryBlock from './blocks/ImageGalleryBlock.astro';
+import ImageTitle from './blocks/ImageTitle.astro';
+import MarkdownBlock from './blocks/MarkdownBlock.astro';
+import MediaMixBlock from './blocks/MediaMixBlock.astro';
+import NumbersBlock from './blocks/NumbersBlock.astro';
+import PartnersBlock from './blocks/PartnersBlock.astro';
+import Quote from './blocks/Quote.astro';
+import SidestoryBlock from './blocks/SidestoryBlock.astro';
+import TwoColumnMarkdownBlock from './blocks/TwoColumnMarkdownBlock.astro';
+import YouTubePlayer from './YouTubePlayer.astro';
+
+interface CardProps {
+	title?: string;
+	description?: string;
+	href?: string;
+	image?: ThemeImage;
+	category?: string;
+	date?: string;
+	contentType?: CardContentType;
+	heading?: 'h2' | 'h3';
+}
+
+interface Props {
+	blocks: unknown;
+	currentId?: string;
+	layout?: 'post';
+	/** The article header already shows the lead photo. */
+	leadImage?: boolean;
+	card?: (_props: CardProps) => unknown;
+	resolveCards?: (
+		cards: readonly CardItem[],
+	) => Promise<readonly CardItem[]>;
+	loadContentType?: (options: {
+		type: unknown;
+		filters: unknown;
+		currentId?: string;
+	}) => Promise<readonly CardItem[]>;
+	videoGate?: (_props: { type: 'marketing' }) => unknown;
+}
+
+const {
+	blocks,
+	currentId,
+	layout,
+	leadImage = false,
+	card,
+	resolveCards,
+	loadContentType,
+	videoGate: VideoGate,
+} = Astro.props;
+const items = rows(blocks);
+
+function imageWithAlt(block: Record<string, unknown>) {
+	const image = themeImage(block.image);
+	if (!image) return undefined;
+	return { ...image, alt: optionalText(block.image_alt) ?? image.alt };
+}
+
+function isLeadPhoto(block: Record<string, unknown>) {
+	if (text(block._type) !== 'text_and_image') return false;
+	return Boolean(imageWithAlt(block)?.src);
+}
+
+const outerQuotes = /^["“”]+|["“”]+$/g;
+
+function quoteTitle(value: unknown): string | undefined {
+	const next = optionalText(value);
+	if (!next) return undefined;
+	const unwrapped = next.replace(outerQuotes, '').trim();
+	return unwrapped || undefined;
+}
+
+const leadIndex =
+	layout === 'post' && !leadImage ? items.findIndex(isLeadPhoto) : -1;
+
+// These types stay in the database and do not render: buttons (Painikkeet),
+// contact_form (Yhteydenottolomake), subscribe_form (Tilauslomake).
+---
+
+{items.map((block, index) => {
+	const type = text(block._type);
+
+	switch (type) {
+		case 'hero':
+			return (
+				<Hero
+					title={optionalText(block.title)}
+					description={optionalText(block.description)}
+					image={themeImage(block.image)}
+					alignImage={alignImage(block.align_image)}
+					mediaWidth={flag(block.media_width)}
+					buttons={buttonsFrom(block.buttons)}
+				/>
+			);
+		case 'hero_carousel':
+			return (
+				<Hero
+					title={optionalText(block.title)}
+					description={optionalText(block.description)}
+					images={imagesFrom(block.images)}
+					layout={heroLayout(block.layout)}
+					buttons={buttonsFrom(block.buttons)}
+				/>
+			);
+		case 'banner':
+			return (
+				<Banner
+					title={optionalText(block.title)}
+					description={optionalText(block.description)}
+					image={themeImage(block.image)}
+					button={bannerButton(block)}
+					selectTheme={bandTheme(block.select_theme)}
+				/>
+			);
+		case 'cards':
+			return (
+				<CardsBlock
+					title={optionalText(block.title)}
+					description={optionalText(block.description)}
+					cards={cardItems(block.cards)}
+					card={card}
+					resolveCards={resolveCards}
+				/>
+			);
+		case 'content_type':
+			return (
+				<ContentTypeBlock
+					title={optionalText(block.title)}
+					description={optionalText(block.description)}
+					type={block.type}
+					filters={block.filters}
+					currentId={currentId}
+					card={card}
+					loadContentType={loadContentType}
+				/>
+			);
+		case 'image_title':
+			return (
+				<ImageTitle
+					title={optionalText(block.title)}
+					image={themeImage(block.image)}
+				/>
+			);
+		case 'markdown':
+			return <MarkdownBlock body={block.body} />;
+		case 'image':
+			return (
+				<Image
+					image={themeImage(block.image)}
+					caption={optionalText(block.caption)}
+					openLarge={flag(block.open_large)}
+				/>
+			);
+		case 'quote':
+			return (
+				<div class={`quote--${quoteTheme(block.select_theme)}`}>
+					<Quote
+						title={quoteTitle(block.title)}
+						author={optionalText(block.author)}
+						source={optionalText(block.source)}
+					/>
+				</div>
+			);
+		case 'sidestory': {
+			const id = optionalText(block._key)?.replace(/[^A-Za-z0-9_-]/g, '');
+			return (
+				<SidestoryBlock
+					title={optionalText(block.title)}
+					body={block.body}
+					labelId={id ? `sidestory-${id}` : undefined}
+				/>
+			);
+		}
+		case 'text_and_image':
+			return (
+				<MediaMixBlock
+					body={block.body}
+					alignImage={alignImage(block.align_image)}
+					imageStyle={imageStyle(block.image_style)}
+					selectTheme={galleryTheme(block.select_theme)}
+					image={imageWithAlt(block)}
+					variant={layout === 'post' ? 'post' : undefined}
+					priority={index === leadIndex}
+					videoGate={VideoGate}
+				/>
+			);
+		case 'text_and_video':
+			return (
+				<MediaMixBlock
+					body={block.body}
+					alignImage={alignImage(block.align_image)}
+					selectTheme={galleryTheme(block.select_theme)}
+					videoUrl={optionalText(block.url)}
+					autoplay={flag(block.autoplay)}
+					videoGate={VideoGate}
+				/>
+			);
+		case 'two_column_text':
+			return (
+				<TwoColumnMarkdownBlock
+					left={block.left}
+					right={block.right}
+					selectTheme={galleryTheme(block.select_theme)}
+				/>
+			);
+		case 'accordion':
+			return (
+				<Accordion
+					title={optionalText(block.title)}
+					description={optionalText(block.description)}
+					accordions={accordionItems(block.items)}
+				/>
+			);
+		case 'image_gallery':
+			return (
+				<ImageGalleryBlock
+					title={optionalText(block.title)}
+					description={optionalText(block.description)}
+					buttons={buttonsFrom(block.buttons)}
+					selectTheme={galleryTheme(block.select_theme)}
+					images={imagesFrom(block.images)}
+				/>
+			);
+		case 'partners':
+			return (
+				<PartnersBlock
+					title={optionalText(block.title)}
+					description={optionalText(block.description)}
+					logos={partnerLogos(block.logos)}
+				/>
+			);
+		case 'numbers':
+			return (
+				<NumbersBlock
+					title={optionalText(block.title)}
+					items={numberItems(block.items)}
+				/>
+			);
+		case 'video_embed': {
+			const autoplay = flag(block.autoplay);
+			const src = youtubeEmbedSrc(block.url, autoplay);
+			if (!src) return null;
+			return (
+				<section class="youtube-embed">
+					<div class="youtube-embed__frame">
+						{VideoGate ? (
+							<VideoGate type="marketing">
+								<YouTubePlayer src={src} autoplay={autoplay} />
+							</VideoGate>
+						) : (
+							<YouTubePlayer src={src} autoplay={autoplay} />
+						)}
+					</div>
+				</section>
+			);
+		}
+		default:
+			return null;
+	}
+})}

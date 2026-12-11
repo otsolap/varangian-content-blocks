@@ -1,0 +1,406 @@
+---
+import { hasRenderableImage } from 'varangian-theme/lib/images';
+import AstroPhoto from '../AstroPhoto.astro';
+import {
+	hasPortableText,
+	youtubeEmbedSrc,
+	type ThemeImage,
+} from '../../lib/blocks';
+import MarkdownBlock from './MarkdownBlock.astro';
+import YouTubePlayer from '../YouTubePlayer.astro';
+
+interface Props {
+	body?: unknown;
+	image?: ThemeImage;
+	videoUrl?: string;
+	autoplay?: boolean;
+	alignImage?: 'left' | 'right';
+	imageStyle?: 'default' | 'brand';
+	selectTheme?: 'primary' | 'secondary' | 'tertiary';
+	priority?: boolean;
+	variant?: 'article-header' | 'post';
+	videoGate?: (_props: { type: 'marketing' }) => unknown;
+}
+
+const {
+	body,
+	image,
+	videoUrl,
+	autoplay = false,
+	alignImage = 'left',
+	imageStyle = 'default',
+	selectTheme = 'primary',
+	priority = false,
+	variant,
+	videoGate: VideoGate,
+} = Astro.props;
+const customCopy = Astro.slots.has('default');
+const showBody = hasPortableText(body);
+const showText = showBody || customCopy;
+const videoSrc = youtubeEmbedSrc(videoUrl, autoplay);
+const showVideo = Boolean(videoSrc);
+const showImage = !showVideo && hasRenderableImage(image?.src);
+const showMedia = showVideo || showImage;
+const show = showText || showMedia;
+const showBrand = imageStyle === 'brand' && showImage;
+const MediaTag = showVideo ? 'div' : 'figure';
+const photoFrame =
+	variant === 'article-header' || variant === 'post' ? variant : 'page';
+const fallbackWidth = 668;
+const fallbackHeight = 500;
+const photo =
+	showImage && image?.src
+		? {
+				src: image.src,
+				alt: image.alt ?? '',
+				width: image.width ?? fallbackWidth,
+				height: image.height ?? fallbackHeight,
+			}
+		: undefined;
+---
+
+{show && (
+	<section
+		class:list={[
+			'text-and-image',
+			`text-and-image--${selectTheme}`,
+			variant === 'article-header' && 'text-and-image--article-header',
+			variant === 'post' && 'text-and-image--layout-post',
+		]}
+	>
+		<div
+			class:list={[
+				'text-and-image__layout',
+				{
+					'text-and-image__layout--end': alignImage === 'right',
+					'text-and-image__layout--split': showText && showMedia,
+				},
+			]}
+		>
+			{showMedia && (
+				<MediaTag
+					class:list={[
+						'text-and-image__media',
+						{ 'text-and-image__media--brand': showBrand },
+					]}
+				>
+					{videoSrc ? (
+						<div class="text-and-image__frame">
+							{VideoGate ? (
+								<VideoGate type="marketing">
+									<YouTubePlayer src={videoSrc} autoplay={autoplay} />
+								</VideoGate>
+							) : (
+								<YouTubePlayer src={videoSrc} autoplay={autoplay} />
+							)}
+						</div>
+					) : (
+						photo && (
+							<AstroPhoto
+								class="text-and-image__image"
+								src={photo.src}
+								alt={photo.alt}
+								width={photo.width}
+								height={photo.height}
+								frame={photoFrame}
+								priority={priority ? 'high' : undefined}
+							/>
+						)
+					)}
+					{showBrand && (
+						<>
+							<svg
+								class="text-and-image__corner text-and-image__corner--start"
+								viewBox="0 0 200 100"
+								aria-hidden="true"
+							>
+								<polygon fill="currentColor" points="0,0 200,0 0,100" />
+							</svg>
+							<svg
+								class="text-and-image__corner text-and-image__corner--end"
+								viewBox="0 0 200 100"
+								aria-hidden="true"
+							>
+								<polygon fill="currentColor" points="200,0 200,100 0,100" />
+							</svg>
+						</>
+					)}
+				</MediaTag>
+			)}
+			{showText && (
+				<div class="text-and-image__copy">
+					<slot />
+					{showBody && <MarkdownBlock body={body} />}
+				</div>
+			)}
+		</div>
+	</section>
+)}
+
+<style>
+	.text-and-image {
+		--text-and-image-fill: var(--color-white);
+		--text-and-image-ink: var(--color-black);
+		--heading-two-bar: var(--color-primary);
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		color: var(--text-and-image-ink);
+		background-color: var(--text-and-image-fill);
+	}
+
+	.text-and-image--secondary {
+		--text-and-image-fill: var(--color-secondary);
+		--text-and-image-ink: var(--color-white);
+		--heading-two-bar: var(--color-tertiary-light);
+	}
+
+	.text-and-image--tertiary {
+		--text-and-image-fill: var(--color-tertiary);
+		--text-and-image-ink: var(--color-black);
+		--heading-two-bar: var(--color-secondary);
+	}
+
+	.text-and-image__layout {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-double);
+		width: 100%;
+		max-width: var(--container-desktop);
+		margin-right: auto;
+		margin-left: auto;
+		padding-block: var(--section-space);
+		padding-inline: var(--spacing-double);
+	}
+
+	/* Phones only. A wider rule would beat the 768px row. */
+	@media (width < 768px) {
+		.text-and-image--article-header .text-and-image__layout {
+			flex-direction: column-reverse;
+		}
+	}
+
+	.text-and-image__copy {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.text-and-image__copy :global(.markdown-block) {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.text-and-image__media {
+		min-width: 0;
+	}
+
+	.text-and-image__media--brand {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.text-and-image__media :global(picture) {
+		display: block;
+	}
+
+	.text-and-image__media :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.text-and-image__frame {
+		position: relative;
+		aspect-ratio: 16 / 9;
+	}
+
+	.text-and-image__corner {
+		position: absolute;
+		z-index: 1;
+		display: block;
+		width: 10rem;
+		height: auto;
+		aspect-ratio: 2;
+		color: var(--text-and-image-fill);
+		pointer-events: none;
+	}
+
+	.text-and-image__corner--start {
+		top: 0;
+		left: 0;
+	}
+
+	.text-and-image__corner--end {
+		right: 0;
+		bottom: 0;
+	}
+
+	@media (width >= 768px) {
+		.text-and-image__layout:has(.text-and-image__media) {
+			flex-direction: row;
+			align-items: safe center;
+		}
+
+		.text-and-image__layout--end:has(.text-and-image__media) {
+			flex-direction: row-reverse;
+		}
+
+		.text-and-image__copy,
+		.text-and-image__media {
+			flex: 1 1 0;
+		}
+
+		.text-and-image--article-header .text-and-image__copy {
+			flex: 2 1 0;
+			/* Keep the column at least as wide as the longest title word. */
+			min-width: auto;
+			max-width: 100%;
+		}
+
+		.text-and-image--article-header .text-and-image__media {
+			flex: 3 1 0;
+		}
+
+		.text-and-image--article-header .text-and-image__media :global(img) {
+			width: 100%;
+			height: 100%;
+			min-height: 26rem;
+			object-fit: contain;
+			object-position: center;
+		}
+
+		.text-and-image--article-header
+			.text-and-image__layout:not(:has(.text-and-image__media)) {
+			flex-direction: row;
+		}
+
+		.text-and-image--article-header
+			.text-and-image__layout:not(:has(.text-and-image__media))::after {
+			content: '';
+			flex: 3 1 0;
+			min-width: 0;
+		}
+
+		.text-and-image--article-header
+			.text-and-image__layout:not(:has(.text-and-image__media))
+			.text-and-image__copy {
+			flex: 2 1 0;
+		}
+
+		@supports not selector(:has(*)) {
+			.text-and-image__layout--split {
+				flex-direction: row;
+				align-items: safe center;
+			}
+
+			.text-and-image__layout--split.text-and-image__layout--end {
+				flex-direction: row-reverse;
+			}
+
+			.text-and-image--article-header
+				.text-and-image__layout:not(.text-and-image__layout--split) {
+				flex-direction: row;
+			}
+
+			.text-and-image--article-header
+				.text-and-image__layout:not(.text-and-image__layout--split)::after {
+				content: '';
+				flex: 3 1 0;
+				min-width: 0;
+			}
+
+			.text-and-image--article-header
+				.text-and-image__layout:not(.text-and-image__layout--split)
+				.text-and-image__copy {
+				flex: 2 1 0;
+			}
+		}
+	}
+
+	@media (width >= 1024px) {
+		.text-and-image__corner {
+			width: 12.5rem;
+		}
+	}
+
+	/* Post column. The article measure is 56.25rem, so the page 50/50 row does not fit.
+	   The image floats. Text sits beside it, then continues at full width. */
+	.text-and-image--layout-post {
+		padding: var(--spacing-single) var(--spacing-double) 0;
+	}
+
+	.text-and-image--layout-post .text-and-image__layout {
+		display: flow-root;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.text-and-image--layout-post .text-and-image__copy {
+		display: block;
+		min-width: auto;
+	}
+
+	.text-and-image--layout-post .text-and-image__copy :global(.markdown-block) {
+		display: block;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.text-and-image--layout-post
+		.text-and-image__copy
+		:global(.markdown-block > * + *) {
+		margin-top: var(--spacing-single);
+	}
+
+	.text-and-image--layout-post
+		.text-and-image__copy
+		:global(.markdown-block > .heading-two + .heading-two__bar) {
+		margin-top: calc(var(--spacing-single) + var(--spacing-half));
+	}
+
+	.text-and-image--layout-post
+		.text-and-image__copy
+		:global(.markdown-block > .heading-two__bar + *) {
+		margin-top: var(--spacing-double);
+	}
+
+	.text-and-image--layout-post .text-and-image__media {
+		width: 100%;
+		margin: 0 0 var(--spacing-single);
+	}
+
+	.text-and-image--layout-post .text-and-image__corner {
+		width: 5rem;
+	}
+
+	@media (width >= 768px) {
+		.text-and-image--layout-post
+			.text-and-image__layout--split
+			.text-and-image__media {
+			float: left;
+			width: 46%;
+			max-width: 22.5rem;
+			margin: 0 var(--spacing-single) var(--spacing-single) 0;
+		}
+
+		.text-and-image--layout-post
+			.text-and-image__layout--split.text-and-image__layout--end
+			.text-and-image__media {
+			float: right;
+			margin: 0 0 var(--spacing-single) var(--spacing-single);
+		}
+	}
+
+	@media (width >= 1280px) {
+		.text-and-image--layout-post {
+			padding-top: 0;
+			padding-bottom: var(--spacing-single);
+		}
+	}
+</style>

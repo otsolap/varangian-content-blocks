@@ -1,7 +1,9 @@
+@import './hero.css';
 @import './banner.css';
 @import './quote.css';
 @import './numbers.css';
 @import './sidestory.css';
+@import './cards.css';
 @import './accordion.css';
 @import './image.css';
 @import './image-gallery.css';

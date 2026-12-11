@@ -1,0 +1,87 @@
+---
+import type { CardContentType, CardItem, ThemeImage } from '../../lib/blocks';
+import HeadingTwo from './HeadingTwo.astro';
+import StoredCard from './StoredCard.astro';
+
+interface CardProps {
+	title?: string;
+	description?: string;
+	href?: string;
+	image?: ThemeImage;
+	category?: string;
+	date?: string;
+	contentType?: CardContentType;
+	heading?: 'h2' | 'h3';
+}
+
+interface Props {
+	title?: string;
+	description?: string;
+	type?: unknown;
+	filters?: unknown;
+	currentId?: string;
+	card?: (_props: CardProps) => unknown;
+	loadContentType?: (options: {
+		type: unknown;
+		filters: unknown;
+		currentId?: string;
+	}) => Promise<readonly CardItem[]>;
+}
+
+const {
+	title,
+	description,
+	type,
+	filters,
+	currentId,
+	card: CardView,
+	loadContentType,
+} = Astro.props;
+
+const items = loadContentType
+	? await loadContentType({ type, filters, currentId })
+	: [];
+const showHeader = Boolean(title || description);
+const heading = title ? 'h3' : 'h2';
+---
+
+{loadContentType && (
+	<section class:list={['cards', { 'cards--plain': !showHeader }]}>
+		{showHeader && (
+			<header class="cards__header">
+				{title && <HeadingTwo>{title}</HeadingTwo>}
+				{description && <p class="cards__description">{description}</p>}
+			</header>
+		)}
+		{items.length > 0 ? (
+			<ul class="cards__list" role="list">
+				{items.map((item) => (
+					<li class="cards__item">
+						{CardView ? (
+							<CardView
+								title={item.title}
+								description={item.description}
+								href={item.href}
+								image={item.image}
+								category={item.category}
+								date={item.date}
+								contentType={item.contentType}
+								heading={heading}
+							/>
+						) : (
+							<StoredCard
+								title={item.title}
+								description={item.description}
+								href={item.href}
+								image={item.image}
+								heading={heading}
+							/>
+						)}
+					</li>
+				))}
+			</ul>
+		) : (
+			<p role="status">No entries.</p>
+		)}
+	</section>
+)}

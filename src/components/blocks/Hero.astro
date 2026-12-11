@@ -1,0 +1,321 @@
+---
+import { hasRenderableImage } from 'varangian-theme/lib/images';
+import AstroPhoto from '../AstroPhoto.astro';
+
+interface HeroImage {
+	src: string;
+	alt: string;
+	width?: number;
+	height?: number;
+}
+
+interface HeroButton {
+	href: string;
+	title: string;
+	selectTheme?: 'primary' | 'secondary' | 'tertiary' | 'link';
+	isExternal?: boolean;
+	target?: string;
+}
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: HeroImage;
+	images?: HeroImage[];
+	buttons?: HeroButton[];
+	mediaWidth?: boolean;
+	alignImage?: 'left' | 'right';
+	layout?: 'left' | 'right' | 'full';
+}
+
+const {
+	title,
+	description,
+	image,
+	images = [],
+	buttons = [],
+	mediaWidth = false,
+	alignImage = 'left',
+	layout,
+} = Astro.props;
+
+const visibleButtons = buttons.filter((button) => button.href);
+
+function heroSlides() {
+	const ready = images.filter((item) => hasRenderableImage(item.src));
+	if (ready.length > 0) return ready;
+	if (image && hasRenderableImage(image.src)) return [image];
+	return [];
+}
+
+const slides = heroSlides();
+const carousel = slides.length > 1;
+const still = slides.length === 1 ? slides[0] : undefined;
+const showImage = slides.length > 0;
+const frame = layout ?? (mediaWidth ? 'full' : alignImage);
+const placed = layout !== undefined;
+const full = frame === 'full';
+const split = placed && !full;
+const fallbackWidth = split ? 720 : 1440;
+const fallbackHeight = 560;
+const photoFrame = split ? 'hero-split' : 'hero-full';
+---
+
+<div
+	class:list={[
+		'hero',
+		{
+			'hero--with-image': showImage,
+			'hero--full': full,
+			'hero--image-right': frame === 'right',
+			'hero--placed': placed,
+			'hero--carousel': carousel,
+		},
+	]}
+>
+	{carousel ? (
+		<div
+			class:list={['swiper', 'hero__media', { 'hero__media--full': full }]}
+			data-hero-carousel
+		>
+			<div class="swiper-wrapper">
+				{slides.map((slide, index) => {
+					const photo = (
+						<AstroPhoto
+							class="hero__image"
+							src={slide.src}
+							alt={slide.alt}
+							width={slide.width ?? fallbackWidth}
+							height={slide.height ?? fallbackHeight}
+							frame={photoFrame}
+							priority={index === 0 ? 'high' : 'low'}
+						/>
+					);
+					return (
+						<div class="swiper-slide">
+							{index === 0 ? (
+								photo
+							) : (
+								<template data-hero-pending>{photo}</template>
+							)}
+						</div>
+					);
+				})}
+			</div>
+		</div>
+	) : (
+		still && (
+			<div class:list={['hero__media', { 'hero__media--full': full }]}>
+				<AstroPhoto
+					class="hero__image"
+					src={still.src}
+					alt={still.alt ?? ''}
+					width={still.width ?? fallbackWidth}
+					height={still.height ?? fallbackHeight}
+					frame={photoFrame}
+					priority="high"
+				/>
+			</div>
+		)
+	)}
+	<div class="hero__content">
+		<article class="hero__body">
+			{title && <h1 class="hero__title">{title}</h1>}
+			{description && <h2 class="hero__subtitle">{description}</h2>}
+			{visibleButtons.length > 0 && (
+				<div class="hero__actions">
+					{visibleButtons.map((button) => {
+						const external = button.isExternal || button.target === '_blank';
+						return (
+							<a
+								class={`button button--${button.selectTheme ?? 'primary'}`}
+								href={button.href}
+								target={external ? '_blank' : undefined}
+								rel={external ? 'noreferrer' : undefined}
+							>
+								{button.title}
+							</a>
+						);
+					})}
+				</div>
+			)}
+		</article>
+	</div>
+</div>
+
+<style>
+	@layer varangian {
+		.hero {
+			background-color: var(--color-primary-dark);
+			color: var(--color-white);
+			margin-top: 0;
+			margin-left: auto;
+			margin-right: auto;
+			margin-bottom: var(--spacing-double);
+			width: 100%;
+			max-width: 100%;
+			position: relative;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.hero__media {
+			position: relative;
+			height: auto;
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+			border-radius: inherit;
+		}
+
+		.hero__media :global(.hero__image) {
+			display: block;
+			width: 100%;
+			max-width: 100%;
+			height: auto;
+			aspect-ratio: 4 / 3;
+			object-fit: cover;
+			object-position: center;
+		}
+
+		.hero__content {
+			width: 100%;
+			display: flex;
+			flex-direction: row;
+			flex-wrap: nowrap;
+			align-items: center;
+			justify-content: flex-start;
+			position: relative;
+			min-width: 0;
+		}
+
+		.hero__body {
+			padding: var(--spacing-single);
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-single);
+		}
+
+		.hero__body *:not(a):not(.button) {
+			text-shadow: 0.0625rem 0.0625rem 0.125rem var(--color-primary-dark);
+		}
+
+		.hero__title {
+			font-size: var(--heading-display-size);
+			line-height: var(--heading-display-line-height);
+			margin-bottom: initial;
+			overflow-wrap: break-word;
+			text-wrap: wrap;
+		}
+
+		.hero__subtitle {
+			font-size: 1rem;
+			line-height: var(--line-height-body);
+			font-weight: 500;
+			margin-bottom: initial;
+			text-wrap: wrap;
+		}
+
+		.hero__actions {
+			display: flex;
+			flex-direction: column;
+			flex-wrap: wrap;
+			gap: var(--spacing-single-half);
+			padding-bottom: var(--spacing-single);
+			width: fit-content;
+		}
+
+		@media (width >= 768px) {
+			.hero--with-image {
+				flex-direction: row;
+				position: relative;
+				height: 35.0625rem;
+				max-height: 35.0625rem;
+			}
+
+			.hero--with-image .hero__media,
+			.hero--with-image .hero__content {
+				flex: 0 0 50%;
+				width: 50%;
+				max-width: 50%;
+			}
+
+			.hero--with-image .hero__media {
+				height: 35.0625rem;
+				max-height: 35.0625rem;
+				overflow: hidden;
+			}
+
+			.hero__media :global(.hero__image) {
+				height: 100%;
+				max-width: none;
+				aspect-ratio: 1 / 1;
+			}
+
+			.hero__body {
+				padding: var(--spacing-double);
+				gap: var(--spacing-single-half);
+			}
+
+			.hero__actions {
+				flex-direction: row;
+				gap: var(--spacing-single);
+			}
+
+			.hero--image-right {
+				flex-direction: row-reverse;
+			}
+
+			.hero--full .hero__content {
+				z-index: 1;
+			}
+
+			.hero--full.hero--with-image .hero__media {
+				position: absolute;
+				inset: 0;
+				flex: none;
+				width: 100%;
+				max-width: 100%;
+				height: 35.0625rem;
+				max-height: 35.0625rem;
+				overflow: hidden;
+			}
+
+			.hero--full .hero__media :global(.hero__image) {
+				height: 35.0625rem;
+				max-height: 35.0625rem;
+				aspect-ratio: 16 / 9;
+				border-radius: inherit;
+			}
+		}
+
+		@media (width >= 1280px) {
+			.hero {
+				max-width: var(--container-desktop);
+				border-bottom-right-radius: var(--spacing-single-quarter);
+				border-bottom-left-radius: var(--spacing-single-quarter);
+				margin-bottom: var(--spacing-triple);
+				overflow: hidden;
+			}
+
+			.hero--with-image .hero__media {
+				max-height: initial;
+			}
+
+			.hero__title {
+				padding-bottom: var(--spacing-single);
+			}
+
+			.hero__subtitle {
+				font-size: 1.5rem;
+				padding-bottom: var(--spacing-single);
+			}
+		}
+	}
+</style>
+
+<script>
+	import { initHeroCarousels } from '../../scripts/hero-carousel';
+
+	initHeroCarousels();
+</script>

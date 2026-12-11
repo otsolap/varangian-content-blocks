@@ -1,0 +1,21 @@
+---
+interface Props {
+	src: string;
+	autoplay?: boolean;
+}
+
+const { src, autoplay = false } = Astro.props;
+---
+
+<iframe
+	class="consent-gate__player"
+	title={autoplay ? 'YouTube video, no sound' : 'YouTube video'}
+	src={src}
+	width="1280"
+	height="720"
+	allow="autoplay; encrypted-media; picture-in-picture"
+	allowfullscreen={!autoplay}
+	data-youtube-autoplay={autoplay ? '' : undefined}
+	loading="lazy"
+	referrerpolicy="strict-origin-when-cross-origin"
+></iframe>

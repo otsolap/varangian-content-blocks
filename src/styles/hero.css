@@ -1,0 +1,331 @@
+.hero {
+	color: var(--color-black);
+	background-color: var(--color-white);
+	margin-bottom: 0;
+}
+
+.hero:not(.hero--with-image) {
+	--hero-cut: 1.5rem;
+	background-color: var(--color-tertiary);
+}
+
+/* White edge cuts match the image gallery. No corner bricks. */
+.hero:not(.hero--with-image)::before,
+.hero:not(.hero--with-image)::after {
+	content: '';
+	position: absolute;
+	z-index: 0;
+	display: block;
+	height: var(--hero-cut);
+	background-color: var(--color-white);
+	pointer-events: none;
+}
+
+.hero:not(.hero--with-image)::before {
+	top: 0;
+	right: 0;
+	width: 9rem;
+	clip-path: polygon(0% 0%, 100% 0%, 70% 100%, 0% 100%);
+	transform: scaleX(-1);
+}
+
+.hero:not(.hero--with-image)::after {
+	bottom: 0;
+	left: 0;
+	width: 11rem;
+	/* 1px past the box keeps the straight edges opaque. A clip on the edge leaves a blue hairline. */
+	clip-path: polygon(
+		0% -1px,
+		70% -1px,
+		100% calc(100% + 1px),
+		0% calc(100% + 1px)
+	);
+}
+
+.hero:not(.hero--with-image) .hero__content {
+	z-index: 1;
+}
+
+.hero:not(.hero--with-image) .hero__body {
+	padding-block-start: var(--section-space);
+	padding-block-end: calc(var(--section-space) + var(--hero-cut));
+	padding-inline: var(--spacing-double);
+}
+
+.hero__body *:not(a):not(.button) {
+	text-shadow: none;
+}
+
+/* Swiper sets z-index and translateZ on the slides. Trap both in the hero. */
+.hero--carousel {
+	position: relative;
+	z-index: 0;
+	isolation: isolate;
+}
+
+.hero--carousel .hero__media {
+	aspect-ratio: 4 / 3;
+	pointer-events: none;
+}
+
+.hero.hero--carousel .hero__media::after,
+.hero.hero--carousel .swiper-slide,
+.hero.hero--carousel .swiper-slide-active,
+.hero.hero--carousel .hero__image {
+	pointer-events: none;
+}
+
+/* Swiper fade sets opacity in script. This makes that change fade. */
+.hero--carousel .swiper-fade .swiper-slide {
+	transition-property: opacity;
+}
+
+.hero--carousel .swiper-wrapper,
+.hero--carousel .swiper-slide,
+.hero--carousel .hero__image {
+	height: 100%;
+}
+
+.hero--carousel .hero__image {
+	display: block;
+	width: 100%;
+	max-width: none;
+	aspect-ratio: auto;
+	object-fit: cover;
+}
+
+.hero--carousel
+	.swiper:not(.swiper-initialized)
+	.swiper-slide:not(:first-child) {
+	display: none;
+}
+
+/* Phone: text sits on the photo. The empty track keeps a 4:3 frame. */
+.hero--with-image {
+	display: grid;
+	color: var(--color-white);
+}
+
+.hero--with-image::before {
+	content: '';
+	grid-area: 1 / 1;
+	justify-self: stretch;
+	align-self: start;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	pointer-events: none;
+}
+
+.hero--with-image .hero__content {
+	grid-area: 1 / 1;
+	z-index: 1;
+	height: 100%;
+}
+
+.hero--with-image .hero__body {
+	padding-inline: var(--spacing-double);
+}
+
+.hero--with-image .hero__media {
+	position: absolute;
+	z-index: 0;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	overflow: hidden;
+}
+
+.hero__media picture {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.hero--with-image .hero__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	aspect-ratio: auto;
+	object-fit: cover;
+}
+
+.hero--with-image .hero__body *:not(a):not(.button),
+.hero--with-image .button--transparent,
+.hero--with-image .button--link {
+	color: var(--color-white);
+}
+
+.hero--with-image .hero__media::after {
+	content: '';
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	background-color: var(--color-overlay);
+	pointer-events: none;
+}
+
+.hero__title::before {
+	content: '';
+	display: block;
+	width: 3.5rem;
+	height: 0.25rem;
+	margin-bottom: var(--spacing-single-half);
+	background-color: var(--color-primary);
+	clip-path: polygon(6.4% 0.5%, 97.95% 0.5%, 93.6% 99.5%, 2.05% 99.5%);
+}
+
+.hero:not(.hero--with-image) .hero__title::before {
+	content: none;
+}
+
+.hero:not(.hero--with-image) .hero__title::after {
+	content: '';
+	display: block;
+	width: 6.25rem;
+	height: 0.625rem;
+	margin-top: var(--spacing-half);
+	background-color: var(--color-secondary);
+	clip-path: polygon(6.4% 0.5%, 97.95% 0.5%, 93.6% 99.5%, 2.05% 99.5%);
+}
+
+/* Tablet styles */
+@media (width >= 768px) {
+	.hero--with-image {
+		display: flex;
+	}
+
+	.hero--with-image::before {
+		content: none;
+	}
+
+	.hero--with-image .hero__media {
+		position: absolute;
+		inset: 0;
+		flex: none;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+	}
+
+	.hero--with-image .hero__image {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		aspect-ratio: auto;
+		object-fit: cover;
+	}
+
+	.hero__content {
+		width: 100%;
+		max-width: var(--container-desktop);
+		margin-inline: auto;
+		padding-inline: var(--spacing-double);
+	}
+
+	.hero--with-image .hero__content {
+		z-index: 1;
+		flex: 1 1 100%;
+	}
+
+	.hero__body {
+		width: 49.125rem;
+		max-width: 100%;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+	}
+
+	.hero--with-image .hero__body {
+		padding-inline: 0;
+	}
+
+	.hero--with-image {
+		color: var(--color-white);
+	}
+
+	.hero--with-image .hero__body *:not(a):not(.button) {
+		color: var(--color-white);
+	}
+
+	.hero--with-image .button--transparent,
+	.hero--with-image .button--link {
+		color: var(--color-white);
+	}
+
+	.hero--with-image .hero__media::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-color: var(--color-overlay);
+	}
+
+	.hero:not(.hero--with-image) {
+		--hero-cut: 2.25rem;
+	}
+
+	.hero:not(.hero--with-image)::before {
+		width: 16rem;
+	}
+
+	.hero:not(.hero--with-image)::after {
+		width: 22rem;
+	}
+
+	.hero:not(.hero--with-image) .hero__body {
+		padding-inline: 0;
+	}
+
+	.hero--carousel .hero__media {
+		aspect-ratio: auto;
+	}
+
+	.hero--placed.hero--with-image:not(.hero--full) {
+		color: var(--color-black);
+	}
+
+	.hero--placed.hero--with-image:not(.hero--full) .hero__media {
+		position: relative;
+		inset: auto;
+		flex: 0 0 50%;
+		width: 50%;
+		max-width: 50%;
+		height: 35.0625rem;
+		max-height: 35.0625rem;
+	}
+
+	.hero--placed.hero--with-image:not(.hero--full) .hero__content {
+		flex: 0 0 50%;
+		width: 50%;
+		max-width: 50%;
+	}
+
+	.hero--placed.hero--with-image:not(.hero--full)
+		.hero__body
+		*:not(a):not(.button) {
+		color: var(--color-black);
+	}
+
+	.hero--placed.hero--with-image:not(.hero--full) .hero__media::after {
+		content: none;
+	}
+}
+
+/* Desktop styles */
+@media (width >= 1280px) {
+	.hero {
+		max-width: none;
+		border-radius: 0;
+	}
+}
+
+@media (forced-colors: active) {
+	.hero:not(.hero--with-image)::before,
+	.hero:not(.hero--with-image)::after {
+		display: none;
+	}
+}
