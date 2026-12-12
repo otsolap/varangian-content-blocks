@@ -10,10 +10,10 @@ A site without EmDash does not install this package. Those sites use the blocks 
 
 The npm package name is `varangian-content-blocks`. The source is [otsolap/varangian-content-blocks](https://github.com/otsolap/varangian-content-blocks).
 
-The package is private. It is not on the npm registry. Install it from GitHub, with the theme:
+Install the package with the theme:
 
 ```
-npm install varangian-theme github:otsolap/varangian-content-blocks
+npm install varangian-theme varangian-content-blocks
 ```
 
 The site also needs these peers:
