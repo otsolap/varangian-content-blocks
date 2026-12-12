@@ -1,4 +1,4 @@
-/** Block types allowed on the Terramek pages collection. */
+/** Block types for a page `blocks` field. */
 export const pageBlockTypes = [
 	'hero',
 	'hero_carousel',
@@ -16,7 +16,7 @@ export const pageBlockTypes = [
 	'numbers',
 ] as const;
 
-/** Block types allowed on the Terramek posts collection. */
+/** Block types for a post `blocks` field. */
 export const postBlockTypes = [
 	'markdown',
 	'image',

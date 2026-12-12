@@ -2,7 +2,7 @@
 
 EmDash page blocks for Varangian sites. A site keeps its own pages, posts, and media.
 
-Version 0.1.0 ships the block type schema, the native plugin entry, and Astro components for the shared blocks.
+Version 0.1.0 ships the block type schema, the native plugin entry, and Astro components for the drawn blocks.
 
 A site without EmDash does not install this package. Those sites use the blocks in `varangian-theme`.
 
@@ -10,8 +10,10 @@ A site without EmDash does not install this package. Those sites use the blocks 
 
 The npm package name is `varangian-content-blocks`. The source is [otsolap/varangian-content-blocks](https://github.com/otsolap/varangian-content-blocks).
 
+The package is private. It is not on the npm registry. Install it from GitHub, with the theme:
+
 ```
-npm install varangian-content-blocks
+npm install varangian-theme github:otsolap/varangian-content-blocks
 ```
 
 The site also needs these peers:
@@ -24,6 +26,8 @@ The site also needs these peers:
 
 `varangian-theme` supplies layout, image helpers, and blocks for sites that do not run EmDash. This package does not replace that theme.
 
+Install `swiper` in the site when a page uses a hero carousel.
+
 ## Register the plugin
 
 Add the plugin to `emdash()` in `astro.config.mjs`.
@@ -34,6 +38,16 @@ import { varangianContentBlocks } from 'varangian-content-blocks';
 emdash({
 	plugins: [varangianContentBlocks()],
 });
+```
+
+Bundle this package in Vite. The plugin entry is TypeScript.
+
+```js
+vite: {
+	ssr: {
+		noExternal: ['varangian-content-blocks'],
+	},
+},
 ```
 
 The plugin id is `varangian-content-blocks`. It does not add blocks to the rich-text slash menu. Page sections stay on the collection `blocks` field.
@@ -48,7 +62,7 @@ import blockTypes from 'varangian-content-blocks/schema/block-types.json' with {
 
 `blockTypes` is the seed `blockTypes` array. Copy it into the site seed. A new database reads that seed once.
 
-`pageBlockTypes` is the page list. `postBlockTypes` is the post list. A site can use either list, or a shorter one, on a collection `blocks` field.
+`pageBlockTypes` is the page list. `postBlockTypes` is the post list. Read both from the package. A site can use either list, or a shorter one, on a collection `blocks` field.
 
 ```js
 import {
@@ -57,55 +71,44 @@ import {
 } from 'varangian-content-blocks/schema/allowed-types';
 ```
 
+The slugs and fields live in `schema/block-types.json`. Editor labels are in Finnish. The slugs stay in English. Those slugs are the stored `_type` values.
+
 A live database does not change when the seed file changes. Apply later schema edits with the EmDash schema API. Add a field as optional. Do not rename a slug that already has saved content.
 
-Editor labels are in Finnish. The slugs stay in English. Those slugs are the stored `_type` values.
+Some schema types have no component. `BlockList` skips a type it does not draw.
 
-## Block types
+## Render
 
-The page list allows these types:
+Render `BlockList` from the package. Import the package CSS after the theme CSS.
 
-| Slug | Role |
-| --- | --- |
-| `hero` | Heading, text, one image, and buttons |
-| `hero_carousel` | Heading, text, buttons, and several images |
-| `cards` | A list of linked cards |
-| `image_title` | A title on an image |
-| `markdown` | A rich-text section |
-| `image_gallery` | A title, text, buttons, and images |
-| `accordion` | A list of open and closed items |
-| `banner` | A title, text, image, and one button |
-| `text_and_image` | Rich text beside an image |
-| `partners` | A title, text, and logos |
-| `text_and_video` | Rich text beside a video |
-| `two_column_text` | Two rich-text columns |
-| `content_type` | A titled list of pages or posts |
-| `numbers` | A title and a row of figures |
+```astro
+---
+import BlockList from 'varangian-content-blocks/components/BlockList.astro';
+---
 
-The post list allows these types:
+<BlockList blocks={blocks} />
+```
 
-| Slug | Role |
-| --- | --- |
-| `markdown` | A rich-text section |
-| `image` | One image and a caption |
-| `text_and_image` | Rich text beside an image |
-| `accordion` | A list of open and closed items |
-| `video_embed` | A video URL |
-| `quote` | A quotation |
-| `sidestory` | A short rich-text aside |
+```css
+@import 'varangian-content-blocks/styles/blocks.css';
+```
 
-The schema also defines `buttons`, `contact_form`, and `subscribe_form`. The page list and the post list do not include those three. Saved entries can still contain them.
+Import the files in `src/styles/` one by one when site CSS must sit between them. The package does not ship video-frame CSS. Style the video frame in the site.
 
-## This version
+Pass `card`, `resolveCards`, `loadContentType`, and `videoGate` only when the site has that data.
 
-- 21 block types, with the same slugs and fields as the source seed.
-- A native EmDash plugin entry.
-- Astro components for the drawn block types.
-- `content_type` draws nothing until the page passes a loader.
-- `cards` draws the stored fields until the page passes a card view and a resolver.
-- A video renders directly until the page passes a gate.
-- No rich-text slash-menu blocks.
-- No sample pages, menus, or media.
+```astro
+<BlockList
+	blocks={blocks}
+	currentId={id}
+	card={Card}
+	resolveCards={resolveCards}
+	loadContentType={loadContentType}
+	videoGate={ConsentGate}
+/>
+```
+
+`card` is the card component. `resolveCards` replaces stored cards with site data. `loadContentType` loads entries for a content-type block. `videoGate` wraps a video. Without those props, cards show the stored fields, a content-type block draws nothing, and a video has no gate.
 
 ## Rights
 
